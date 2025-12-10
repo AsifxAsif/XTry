@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>xTry - Virtual Try On</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Login/Signup Container (Shows when not logged in) -->
+    <div id="authContainer" class="auth-container" style="display: none;">
+        <!-- Auth content will be loaded here -->
+    </div>
+
+    <!-- App Container (Shows when logged in) -->
+    <div id="app" style="display: none;">
+        <!-- Back Button (Visible on all pages except home) -->
+        <button class="back-btn" id="backBtn" style="display: none;">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+
+        <!-- Main Content Area -->
+        <main id="mainContent">
+            <!-- Home Page Content will be loaded here -->
+        </main>
+
+        <!-- Bottom Navigation (Only 2 items) -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-page="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn" data-page="profile">
+                <i class="far fa-user"></i>
+                <span>Profile</span>
+            </button>
+        </nav>
+
+        <!-- Search Modal (Bottom Sheet) -->
+        <div id="searchModal" class="modal bottom-sheet">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-drag-handle"></div>
+                <div class="modal-header">
+                    <div class="search-input-container">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search Accessories" autocomplete="off">
+                    </div>
+                </div>
+                <div id="searchResults" class="search-results">
+                    <!-- Search results will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Rating Modal -->
+        <div id="ratingModal" class="modal center-modal">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Rate the Try On</h2>
+                    <div class="rating-stars">
+                        <i class="far fa-star" data-rating="1"></i>
+                        <i class="far fa-star" data-rating="2"></i>
+                        <i class="far fa-star" data-rating="3"></i>
+                        <i class="far fa-star" data-rating="4"></i>
+                        <i class="far fa-star" data-rating="5"></i>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary close-modal">Cancel</button>
+                    <button class="btn-primary submit-rating">Submit</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Photo Upload Modal -->
+        <div id="photoUploadModal" class="modal center-modal">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Upload Profile Photo</h2>
+                </div>
+                <div class="photo-upload-content">
+                    <div class="photo-preview" id="photoPreview">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                    <div class="photo-upload-options">
+                        <button class="photo-option-btn" id="takePhotoBtn">
+                            <i class="fas fa-camera"></i>
+                            <span>Take Photo</span>
+                        </button>
+                        <button class="photo-option-btn" id="choosePhotoBtn">
+                            <i class="fas fa-image"></i>
+                            <span>Choose from Gallery</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary close-photo-modal">Cancel</button>
+                    <button class="btn-primary" id="savePhotoBtn" disabled>Save Photo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Account Confirmation Modal -->
+        <div id="deleteAccountModal" class="modal center-modal">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Delete Account</h2>
+                    <p style="text-align: center; color: #666; margin: 15px 0 25px;">
+                        Do you really want to delete your account? This action cannot be undone.
+                    </p>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary close-delete-modal">Cancel</button>
+                    <button class="btn-primary" id="confirmDeleteModal">Yes, Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
